@@ -28,7 +28,7 @@ Image.open(IG + 'profilowe.png').convert('RGB').save(ROOT + 'pliki/instagram/pro
 HL = ['kalkulatory', 'pensja', 'kalendarz', 'oszczedzanie', 'podatki']
 for k in HL:
     Image.open(IG + f'wyroznione-{k}.png').convert('RGB').save(ROOT + f'pliki/instagram/wyroznione-{k}.jpg', quality=90)
-REELS = ['weekendy', 'niedziele', 'godziny', 'l4']
+REELS = ['weekendy', 'niedziele', 'godziny', 'l4', 'premia', 'zmiany2027']
 for r in REELS:
     shutil.copy(IG + f'reel-{r}.mp4', ROOT + f'pliki/instagram/reel-{r}.mp4')
 
@@ -125,7 +125,7 @@ COPY_JS = COPY_JS.replace("new File([bl], p.split('/').pop(), {type: 'image/jpeg
 hl_html = ''.join(f'<a href="pliki/instagram/wyroznione-{k}.jpg" target="_blank" rel="noopener"><img src="pliki/instagram/wyroznione-{k}.jpg" alt="Okładka: {k}" width="68" height="120" loading="lazy"></a>' for k in HL)
 main = f'''<main>
   <h1>Start na Instagramie</h1>
-  <p class="lead">Wszystko do założenia profilu i pierwszych dwóch tygodni publikacji: grafiki, filmy i opisy do skopiowania. Ta strona jest tylko dla Ciebie — nie ma jej w menu ani w wyszukiwarkach.</p>
+  <p class="lead">Wszystko do założenia profilu i pierwszych dwóch tygodni publikacji: grafiki, filmy i opisy do skopiowania. Ta strona jest tylko dla Ciebie — nie ma jej w menu ani w wyszukiwarkach. Te same filmy wrzucisz jako YouTube Shorts: <a href="youtube.html">YouTube i plan tygodniowy →</a></p>
 
   <section class="kit-step">
     <h2>1. Załóż profil (10 minut)</h2>
