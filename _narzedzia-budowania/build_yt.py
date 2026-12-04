@@ -63,6 +63,9 @@ shorts = ''.join(f'''  <section class="kit-card">
 ''' for k, (sid, t, d) in enumerate(SHORTS))
 weeks = ''.join(f'<tr><td><strong>{e(w)}</strong></td><td>{e(tp)}<br><a href="{u}">strona →</a></td><td>{e(ig)}</td><td>{e(yt)}</td><td class="st">{e(st)}</td></tr>\n' for w, tp, ig, yt, u, st in WEEKS)
 
+LEKTOR = json.load(open(S + '/lektor.json'))
+lektor = ''.join(f'''    <div class="cap"><div class="cap-head"><strong>{e(name)}</strong><button type="button" class="copy" data-copy="lk-{k}">Kopiuj</button></div><textarea id="lk-{k}" readonly rows="7">{e(chr(10).join(LEKTOR[sid]).replace(chr(10), chr(10) + '— pauza —' + chr(10)))}</textarea></div>
+''' for k, (sid, name, *_rest) in enumerate(ORDER))
 main = f'''<main>
   <h1>YouTube i plan tygodniowy</h1>
   <p class="lead">Jeden temat tygodniowo, ten sam w trzech miejscach: karuzela na Instagramie, krótki film (Reel i YouTube Short — ten sam plik) i strona, do której prowadzą linki. Ta strona jest tylko dla Ciebie — nie ma jej w menu ani w wyszukiwarkach.</p>
@@ -85,6 +88,17 @@ main = f'''<main>
     </ol>
     <p>Na YouTube linki w opisach filmów są klikalne — to dlatego warto tam wrzucać te same filmy co na Instagram: każdy Short może prowadzić prosto do kalkulatora.</p>
   </section>
+
+  <section class="kit-step" id="lektor">
+    <h2>Nagraj lektora (5 minut na film)</h2>
+    <ol>
+      <li>Ciche pomieszczenie, telefon ok. 20 cm od ust, aplikacja Dyktafon.</li>
+      <li>Jeden film = jedno nagranie. Przed pierwszym zdaniem odczekaj sekundę.</li>
+      <li>Między slajdami (w miejscach „— pauza —”) zrób wyraźną pauzę ok. 1 sekundy — po niej przełączy się slajd.</li>
+      <li>Pomyłka? Nagraj cały film jeszcze raz — to tylko pół minuty, a dłuższe pauzy muszą być tylko między slajdami.</li>
+      <li>Wyślij plik w rozmowie z Claude i napisz, który to temat — wrócą gotowe filmy na Instagram i YouTube, z oczyszczonym dźwiękiem i slajdami w rytm Twojego głosu.</li>
+    </ol>
+{lektor}  </section>
 
   <h2>Shorts gotowe do wrzucenia</h2>
   <p>Pionowe filmy krótsze niż minuta, z dopiskiem „link w opisie” (wersje na Instagram mają „link w bio”). Wszystkie razem z tytułami i opisami są też w paczce ZIP, którą dostałeś w rozmowie. Muzykę dodasz w aplikacji YouTube.</p>
