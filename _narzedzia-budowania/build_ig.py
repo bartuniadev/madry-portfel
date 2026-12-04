@@ -28,7 +28,7 @@ Image.open(IG + 'profilowe.png').convert('RGB').save(ROOT + 'pliki/instagram/pro
 HL = ['kalkulatory', 'pensja', 'kalendarz', 'oszczedzanie', 'podatki']
 for k in HL:
     Image.open(IG + f'wyroznione-{k}.png').convert('RGB').save(ROOT + f'pliki/instagram/wyroznione-{k}.jpg', quality=90)
-REELS = ['weekendy', 'niedziele', 'godziny', 'l4', 'premia', 'zmiany2027']
+REELS = ['start', 'niedziele', 'weekendy', 'godziny', 'zarobki', 'premia', 'l4', 'urlop', 'zmiany2027']
 for r in REELS:
     shutil.copy(IG + f'reel-{r}.mp4', ROOT + f'pliki/instagram/reel-{r}.mp4')
 

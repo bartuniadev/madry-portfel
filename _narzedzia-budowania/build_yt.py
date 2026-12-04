@@ -13,20 +13,12 @@ CHANNEL_DESC = ('Mądry Portfel — finanse dla osób, które dopiero zaczynają
                 'jak rozliczyć PIT, ile dostaniesz na L4, jak zaplanować urlop, od czego zacząć oszczędzanie i inwestowanie. '
                 'Bez reklam, bez polecania banków za pieniądze — tylko liczby sprawdzone w źródłach urzędowych.\n\n'
                 '17 darmowych kalkulatorów i 80 poradników: ' + BASE)
-SHORTS = [
-    ('weekendy', '28 dni wolnego za 11 dni urlopu w 2027 🗓️ #shorts',
-     'Najlepsze długie weekendy 2027 i dokładne daty urlopu. Pełny kalendarz dni wolnych i wymiar czasu pracy:\n' + BASE + 'artykuly/dni-wolne-od-pracy-2027.html\n\n#urlop #dniwolne2027 #długiweekend #praca'),
-    ('niedziele', 'Niedziele handlowe w grudniu 2026 — kiedy sklepy są otwarte? 🛒 #shorts',
-     'Grudzień: niedziele handlowe 6, 13 i 20 grudnia, a od 24 do 27 grudnia duże sklepy zamknięte. Wszystkie daty na 2027 i licznik do najbliższej niedzieli handlowej:\n' + BASE + 'artykuly/niedziele-handlowe-2026-2027.html\n\n#niedzielahandlowa #święta #zakupy'),
-    ('godziny', 'Ile godzin pracujesz na nowy smartfon? 📱 #shorts',
-     'Przy pensji 7000 zł brutto smartfon za 6500 zł to 213 godzin pracy. Policz swoje rzeczy i swoją stawkę na godzinę:\n' + BASE + 'narzedzia/ile-zarabiam-na-godzine.html\n\n#oszczędzanie #pieniądze #finanseosobiste'),
-    ('l4', 'Ile naprawdę dostaniesz na L4? 🤒 #shorts',
-     'Chorobowe to 80% podstawy, ale na rękę tracisz mniej. Przy 7000 zł brutto 10 dni L4 to ok. 318 zł mniej. Darmowy kalkulator L4:\n' + BASE + 'narzedzia/kalkulator-l4.html\n\n#L4 #praca #wynagrodzenie'),
-    ('premia', 'Premia świąteczna — ile z niej zostanie na rękę? 🎁 #shorts',
-     'Z 1000 zł brutto premii zostaje ok. 681 zł na rękę, a świadczenia z ZFŚS są bez podatku do 1000 zł rocznie. Tabela 500–5000 zł:\n' + BASE + 'artykuly/premia-swiateczna-bony-ile-netto.html\n\n#premia #święta #wynagrodzenie'),
-    ('zmiany2027', '5 zmian w Twoim portfelu od 1 stycznia 2027 #shorts',
-     'Płaca minimalna 4950 zł, nowe limity IKE i IKZE, konto OKI bez podatku Belki i więcej. Pełna lista z wyliczeniami:\n' + BASE + 'artykuly/zmiany-w-finansach-2027.html\n\n#finanse #2027 #płacaminimalna #ike'),
-]
+import sys
+sys.path.insert(0, S)
+from social_data import ORDER, SHORT_YT
+SHORTS = [(sid, SHORT_YT[sid][0], SHORT_YT[sid][1]) for sid, *_ in ORDER]
+for sid, *_ in ORDER:
+    shutil.copy(S + f'/ig/yt/short-{sid}.mp4', ROOT + f'pliki/youtube/short-{sid}.mp4')
 # one topic a week: (week, topic, Instagram, YouTube, site link, status)
 WEEKS = [
     ('7–13 grudnia', 'Niedziele handlowe i zakupy przed świętami', 'Karuzela „Niedziele handlowe” + Reel', 'Short „Kiedy sklepy są otwarte?”', 'artykuly/niedziele-handlowe-2026-2027.html', 'gotowe'),
@@ -63,8 +55,8 @@ head = head.replace('</head>', '<meta name="robots" content="noindex, nofollow">
 
 shorts = ''.join(f'''  <section class="kit-card">
     <h3>{e(t)}</h3>
-    <video src="pliki/instagram/reel-{sid}.mp4" controls playsinline muted preload="metadata" width="180" height="320"></video>
-    <div class="row"><button type="button" class="btn primary share-files" data-files='{json.dumps([f"pliki/instagram/reel-{sid}.mp4"])}' data-type="video/mp4" data-title="{e(t)}">Udostępnij film do YouTube</button> <a class="btn" href="pliki/instagram/reel-{sid}.mp4" download>Pobierz MP4</a></div>
+    <video src="pliki/youtube/short-{sid}.mp4" controls playsinline muted preload="metadata" width="180" height="320"></video>
+    <div class="row"><button type="button" class="btn primary share-files" data-files='{json.dumps([f"pliki/youtube/short-{sid}.mp4"])}' data-type="video/mp4" data-title="{e(t)}">Udostępnij film do YouTube</button> <a class="btn" href="pliki/youtube/short-{sid}.mp4" download>Pobierz MP4</a></div>
     <div class="cap"><div class="cap-head"><strong>Tytuł</strong><button type="button" class="copy" data-copy="st-{k}">Kopiuj</button></div><textarea id="st-{k}" readonly rows="2">{e(t)}</textarea></div>
     <div class="cap"><div class="cap-head"><strong>Opis (linki są klikalne)</strong><button type="button" class="copy" data-copy="sd-{k}">Kopiuj</button></div><textarea id="sd-{k}" readonly rows="6">{e(d)}</textarea></div>
   </section>
@@ -95,7 +87,7 @@ main = f'''<main>
   </section>
 
   <h2>Shorts gotowe do wrzucenia</h2>
-  <p>To te same filmy co Reelsy na Instagramie (pionowe, krótsze niż minuta). Muzykę dodasz w aplikacji YouTube.</p>
+  <p>Pionowe filmy krótsze niż minuta, z dopiskiem „link w opisie” (wersje na Instagram mają „link w bio”). Wszystkie razem z tytułami i opisami są też w paczce ZIP, którą dostałeś w rozmowie. Muzykę dodasz w aplikacji YouTube.</p>
 {shorts}</main>'''
 open(ROOT + 'youtube.html', 'w').write(head + main + foot.replace('</body>', COPY_JS + '</body>', 1))
 print('youtube.html written')
